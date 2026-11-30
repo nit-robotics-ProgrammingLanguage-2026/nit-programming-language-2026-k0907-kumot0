@@ -1,3 +1,4 @@
+
 #include <stdio.h>
 #include <string.h>
 #include <ctype.h>
@@ -6,11 +7,12 @@ int is_palindrome(char str[]);
 
 int main(void)
 {
-    char str[100];
+    char str[102];
+
     if (fgets(str, sizeof(str), stdin) != NULL)
     {
-        // 改行文字を除去
         str[strcspn(str, "\r\n")] = '\0';
+
         if (is_palindrome(str))
         {
             printf("OK");
@@ -20,11 +22,34 @@ int main(void)
             printf("NG");
         }
     }
+
     return 0;
 }
 
 int is_palindrome(char str[])
 {
-    /* TODO: 大文字小文字同一視・英数字以外無視の回文判定 */
-    return 0;
+    char text[101];
+    int i;
+    int len = 0;
+
+    /* 英数字だけを取り出して小文字に変換する */
+    for (i = 0; str[i] != '\0'; i++)
+    {
+        if (isalnum((unsigned char)str[i]))
+        {
+            text[len] = tolower((unsigned char)str[i]);
+            len++;
+        }
+    }
+
+    /* 先頭と末尾から順番に比較する */
+    for (i = 0; i < len / 2; i++)
+    {
+        if (text[i] != text[len - 1 - i])
+        {
+            return 0;
+        }
+    }
+
+    return 1;
 }
